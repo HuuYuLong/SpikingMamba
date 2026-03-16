@@ -1,5 +1,3 @@
-# Copyright (c) 2023, Albert Gu, Tri Dao.
-
 import math
 from functools import partial
 import json

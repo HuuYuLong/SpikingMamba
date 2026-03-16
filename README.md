@@ -2,12 +2,9 @@
 
 This repository contains the training code for **SpikingMamba**, an energy-efficient family of large language models based on **spiking neural networks (SNNs)** distilled from **Mamba**. It accompanies the paper:
 
-
-
 > SpikingMamba: Towards Energy-Efficient Large Language Models via Knowledge Distillation from Mamba  
 > Yulong Huang*, Jianxiong Tang*, Chao Wang*, Ziyi Wang, Jianguo Zhang, Zhichao Lu, Bojun Cheng✉, Luziwei Leng✉, TMLR 2026.  
 > OpenReview: https://openreview.net/forum?id=uxb2jcCLxt
----
 
 <!-- <div style="display: flex; justify-content: center;">
   <img src="assets/img.png" alt="SpikingMamba Overview" style="width:auto;">
@@ -74,34 +71,29 @@ If you rely on an existing Mamba / Mamba-SSM implementation, please make sure to
 
 ## Getting Started
 
-### End-to-end Distillation phrase
-We explore two ways for this,
+### End-to-end Distillation Phase
 
-SFT using 3layer hidden loss and kl_loss
-
-```bash
-ACCELERATE_LOG_LEVEL=info accelerate launch --config_file deepspeed_zero3.yaml \
-  train_smamba/train_smamba_distill.py \
-  train_smamba/llama3_0.train_smamba_distill.yaml   # You can check and modify this config file firsty
-```
-This should rougly takes 1~2 days in 8x80G A100.
-
-### Reinforcement Learning (Optional)
- 
-```bash
-ACCELERATE_LOG_LEVEL=info accelerate launch --config_file deepspeed_zero3.yaml \
-  train_smamba/train_smamba_distill.py \
-  train_smamba/llama3_0.train_smamba_distill.yaml   # You can check and modify this config file firsty
-```
-This model is available here.
+We provide a configuration for end-to-end distillation from a Mamba teacher to a SpikingMamba student, using a combination of hidden-state matching and KL loss.
 
 ```bash
 ACCELERATE_LOG_LEVEL=info accelerate launch --config_file deepspeed_zero3.yaml \
   train_smamba/train_smamba_distill.py \
-  train_smamba/llama3_0.train_smamba_distill.yaml   # You can check and modify this config file firsty
+  train_smamba/llama3_0.train_smamba_distill.yaml   # You can inspect and modify this config file first
+```
+This should roughly take 1–2 days on 8×80G A100 GPUs.
+
+### Reinforcement Learning (Optional, DPO)
+
+After distillation, you can optionally apply DPO-style RL to further align the model. The script and yaml allow you to specify the base model path inside the config (e.g., student / initial model).
+
+```bash
+ACCELERATE_LOG_LEVEL=info accelerate launch --config_file deepspeed_zero3.yaml \
+  train_smamba/rl_smamba_dpo.py \
+  train_smamba/rl_smamba_dpo.yaml   # Edit this config to set model / teacher / reward paths
 ```
 
-This should rougly takes few hours in 8x80G A100.
+
+This should roughly take a few hours on 8×80G A100 GPUs.
 
 ### Loading a Pretrained SpikingMamba Model
 
@@ -138,14 +130,38 @@ print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 
 ## Evaluation
 
-Please follow the instructions [here](benchmark/README.md). Our evaluation includes: a. Standard tasks in [LM Eval](https://github.com/jxiw/MambaInLlama/tree/main/benchmark/llm_eval), b. [Chat Benchmarks](https://github.com/jxiw/MambaInLlama/tree/main/benchmark/alpaca_eval) and [here](https://github.com/jxiw/MambaInLlama/tree/main/benchmark/mt_bench), c. Reasoning tasks [Math and Code Reasoning Benchmarks](https://github.com/jxiw/ZeroEval), and d. Long-range tasks, [NeedleInAHaystack](benchmark/needle/README.md). Our goal is to provide a thorough evaluation and study.
+We use the `lm-evaluation-harness` for standard benchmark evaluations.
 
+You can either install it directly:
+
+```bash
+pip install "lm_eval[hf]"
+```
+
+or clone the repository:
+
+```bash
+git clone https://github.com/EleutherAI/lm-evaluation-harness.git
+cd lm-evaluation-harness
+git checkout big-refactor
+pip install -e .
+```
+
+Then run:
+
+```bash
+python lm_harness_eval.py \
+  --model SpikingMamba \
+  --model_args pretrained=[MODEL_PATH] \
+  --tasks mmlu \
+  --device cuda --batch_size 16
+```
 
 
 ## Citation
 If you use this codebase, or otherwise found our work valuable, please cite:
 
-```
+```bibtex
 @article{
 huang2026spikingmamba,
 title={SpikingMamba: Towards Energy-Efficient Large Language Models via Knowledge Distillation from Mamba},
@@ -157,4 +173,13 @@ url={https://openreview.net/forum?id=uxb2jcCLxt},
 }
 ```
 
+## Acknowledgements
 
+This repository builds upon and is inspired by several excellent open-source projects:
+
+- **MambaInLlama** – hybrid Mamba/Transformer distillation codebase and evaluation setup:  
+  `https://github.com/jxiw/MambaInLlama`
+- **lm-evaluation-harness** – general-purpose language model evaluation framework:  
+  `https://github.com/EleutherAI/lm-evaluation-harness`
+- **mamba-ssm** – reference implementation of Mamba state-space models and kernels:  
+  `https://github.com/state-spaces/mamba`

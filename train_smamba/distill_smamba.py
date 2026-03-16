@@ -28,7 +28,7 @@ import torch
 import transformers
 from transformers import AutoConfig, AutoModelForCausalLM, set_seed
 from transformers import AutoTokenizer
-sys.path.append("/home/aidev3/MambaInLlama/alignment")
+sys.path.append("./alignment")
 from alignment import (
     DataArguments,
     H4ArgumentParser,
@@ -43,11 +43,11 @@ from alignment import (
     get_tokenizer,
 )
 #from trl import SFTTrainer, setup_chat_format
-#from trainer.deltanet_trainer import KDTrainer
+ 
 from trainer.mamba_kd_trainer import KDTrainer
 from mamba2.hybrid_wrapper import MambaTransformerHybridModelWrapper
 from mamba2.hybrid_mamba_config import MambaConfig
-#sys.path.append('/home/aidev3/MambaInLlama')
+ 
 from fla_mixer_seq.models.mixer_seq_simple_smamba import MambaLMHeadModel
 from fla_mixer_seq.models.mixer_seq_simple import MambaLMHeadModel as Teacher_MambaLMHeadModel
 
@@ -57,8 +57,7 @@ from util import construct_layer_dict
 import torch.distributed as dist
 from datetime import timedelta
 from datasets import config
-config.HF_HOME = '/public/data/cache_data'
-config.HF_DATASETS_CACHE = '/public/data/cache_data'
+
 logger = logging.getLogger(__name__)
 
 def main():

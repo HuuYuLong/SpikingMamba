@@ -22,6 +22,7 @@ if is_wandb_available():
     import wandb
 
 from spikingjelly.activation_based import functional
+
 class KDTrainer(SFTTrainer):
     _tag_names = ["trl", "kd"]
 

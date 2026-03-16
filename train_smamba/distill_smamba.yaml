@@ -1,12 +1,12 @@
 # Model arguments
-model_name_or_path: /home/aidev3/mamba2-130m
+model_name_or_path: state-spaces/mamba-130m # or change to your own model path (or model size mamba-1.3b)
 torch_dtype: bfloat16
 decontaminate: true
 # Data training arguments
 # For definitions, see: src/h4/training/config.py
 chat_template: "{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}{% if loop.index0 == 0 %}{% set content = bos_token + content %}{% endif %}{{ content }}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header_id|>assistant<|end_header_id|>\n\n' }}{% endif %}"
 dataset_mixer:
-  /public/data/sftdatasetv3: 1.0
+  JunxiongWang/sftdatasetv3: 1.0
 dataset_splits:
 - train
 - test
@@ -27,7 +27,7 @@ lr_scheduler_type: cosine
 max_seq_length: 2048
 max_steps: -1
 num_train_epochs: 1
-output_dir: /home/aidev3/delta_net_distill_v3
+output_dir: ./output_dir_distill
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 4

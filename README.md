@@ -2,16 +2,17 @@
 
 This repository contains the training code for **SpikingMamba**, an energy-efficient family of large language models based on **spiking neural networks (SNNs)** distilled from **Mamba**. It accompanies the paper:
 
+
+
+> SpikingMamba: Towards Energy-Efficient Large Language Models via Knowledge Distillation from Mamba  
+> Yulong Huang*, Jianxiong Tang*, Chao Wang*, Ziyi Wang, Jianguo Zhang, Zhichao Lu, Bojun Cheng✉, Luziwei Leng✉, TMLR 2026.  
+> OpenReview: https://openreview.net/forum?id=uxb2jcCLxt
 ---
 
 <!-- <div style="display: flex; justify-content: center;">
   <img src="assets/img.png" alt="SpikingMamba Overview" style="width:auto;">
 </div> -->
 ![SpikingMamba Overview](assets/img.png)
-
-> SpikingMamba: Towards Energy-Efficient Large Language Models via Knowledge Distillation from Mamba  
-> Yulong Huang*, Jianxiong Tang*, Chao Wang*, Ziyi Wang, Jianguo Zhang, Zhichao Lu, Bojun Cheng✉, Luziwei Leng✉, TMLR 2026.  
-> OpenReview: https://openreview.net/forum?id=uxb2jcCLxt
 
 Large Language Models (LLMs) usually rely on dense matrix multiplications, which makes them energy-intensive and hard to deploy on edge devices. SpikingMamba addresses this limitation by replacing dense computations with sparse spike-based accumulations, significantly improving energy efficiency with minimal loss in accuracy.
 

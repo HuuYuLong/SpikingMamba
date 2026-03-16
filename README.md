@@ -2,6 +2,11 @@
 
 This repository contains the code and released models for **SpikingMamba**, an energy-efficient family of large language models based on **spiking neural networks (SNNs)** distilled from **Mamba**. It accompanies the paper:
 
+<!-- <div style="display: flex; justify-content: center;">
+  <img src="assets/img.png" alt="SpikingMamba Overview" style="width:auto;">
+</div> -->
+![SpikingMamba Overview](assets/img.png)
+
 > SpikingMamba: Towards Energy-Efficient Large Language Models via Knowledge Distillation from Mamba  
 > Yulong Huang*, Jianxiong Tang*, Chao Wang*, Ziyi Wang, Jianguo Zhang, Zhichao Lu, Bojun Cheng✉, Luziwei Leng✉, TMLR 2026.  
 > OpenReview: https://openreview.net/forum?id=uxb2jcCLxt

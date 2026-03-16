@@ -18,6 +18,16 @@ Experiments show that **SpikingMamba‑1.3B** achieves:
 - **4.76× energy benefit** compared to its Mamba teacher;
 - Only **4.78% zero-shot accuracy gap** before RL;
 - After RL, the gap is further reduced to **2.23%**.
+ 
+
+## contents
+[Overview](#overview)
+[Repository Structure](#repository-structure)
+[Installation](#installation)
+[Getting Started](#getting-started)
+[Evaluation](#evaluation)
+[Citation](#citation)
+[Acknowledgements](#acknowledgements)
 
 ## Overview
 
@@ -38,11 +48,11 @@ The main components of this repository are:
 
 - `alignment/` – alignment utilities and configs (data processing, decontamination, model helpers)  
 - `train_smamba/` – training entry points for SpikingMamba  
-  - `train_smamba_distill.py` – main script for distillation training  
-  - `train_smamba_distill.yaml` – default configuration for distillation  
-- `trainer/` – generic training logic  
-  - `kd_trainer.py` – base knowledge distillation trainer  
-  - `mamba_kd_trainer.py` – Mamba/SpikingMamba-specific KD trainer  
+  - `distill_smamba.py` – main script for distillation training  
+  - `distill_smamba.yaml` – default configuration for distillation  
+  - `rl_smamba_dpo.py` – main script for DPO RL
+  - `rl_smamba_dpo.yaml` – default configuration for DPO RL
+- `trainer/` – generic training logic   
 - `train_configs.py` – central configuration and argument parsing for experiments  
 - `dataset.py` – dataset and dataloader utilities  
 - `environment.yml` – full environment specification used in our experiments  

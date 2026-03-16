@@ -21,13 +21,13 @@ Experiments show that **SpikingMamba‑1.3B** achieves:
  
 
 ## contents
-[Overview](#overview)
-[Repository Structure](#repository-structure)
-[Installation](#installation)
-[Getting Started](#getting-started)
-[Evaluation](#evaluation)
-[Citation](#citation)
-[Acknowledgements](#acknowledgements)
+- [Overview](#overview)
+- [Repository Structure](#repository-structure)
+- [Installation](#installation)
+- [Getting Started](#getting-started)
+- [Evaluation](#evaluation)
+- [Citation](#citation)
+- [Acknowledgements](#acknowledgements)
 
 ## Overview
 

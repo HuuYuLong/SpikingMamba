@@ -237,7 +237,7 @@ class SpikeMamba2(nn.Module, PyTorchModelHubMixin):
                 return out
         s1 = self.neuron1(u) # spike
         s1_smooth = nn.functional.tanh(u)*4 # smooth spike
-        zxbcdt_f = self.in_proj_f(s1_smooth)
+        zxbcdt_f = self.in_proj_f(s1_smooth)  #  credits to jianxiong (https://github.com/TJXTT)
 
         zxbcdt = self.in_proj(s1)  # (B, L, d_in_proj) or (B * L, d_in_proj)
         if seqlen_og is not None:

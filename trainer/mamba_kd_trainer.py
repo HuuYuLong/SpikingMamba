@@ -36,28 +36,6 @@ class KDTrainer(SFTTrainer):
 
         super().__init__(*sft_args, args=args, **kwargs)
 
-        # if args.teacher_model_init_kwargs is None:
-        #     teacher_model_init_kwargs = {}
-        # elif not isinstance(teacher_model, str):
-        #     raise ValueError(
-        #         "You passed teacher_model_init_kwargs to the KDConfig, but your teacher_model is already instantiated."
-        #     )
-        # else:
-        #     teacher_model_init_kwargs = args.teacher_model_init_kwargs
-        #     # teacher_model_init_kwargs["torch_dtype"] = (
-        #     #     teacher_model_init_kwargs["torch_dtype"]
-        #     #     if teacher_model_init_kwargs["torch_dtype"] in ["auto", None]
-        #     #     else getattr(torch, teacher_model_init_kwargs["torch_dtype"])
-        #     # )
-
-        # if isinstance(teacher_model, str):
-        #     warnings.warn(
-        #         "You passed a teacher model_id to the KDTrainer. This will automatically create an "
-        #         "`AutoModelForCausalLM`"
-        #     )
-        #     print("teacher_model_init_kwargs:", teacher_model_init_kwargs)
-        #     teacher_model = AutoModelForCausalLM.from_pretrained(teacher_model, **teacher_model_init_kwargs)
-
         if self.is_deepspeed_enabled:
             self.teacher_model = self._prepare_deepspeed(teacher_model)
         else:

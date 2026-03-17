@@ -92,7 +92,7 @@ class KDTrainer(SFTTrainer):
         for idx, layer in enumerate(layer_nums):
             teacher_out = self.teacher_model.backbone.layers[idx].hidden_out
             student_out = layer.hidden_out
-            if idx in [0, layer_nums//2-1, layer_nums]:
+            if idx in [0, layer_nums//2-1, layer_nums-1]:
                 stu_xbc_spike = layer.xbc_s
                 stu_xbc_full = layer.xbc_f
                 hidden_proj_loss = hidden_proj_loss + torch.norm(F.softmax(stu_xbc_full,dim=-1).data - F.softmax(stu_xbc_spike, dim=-1), p=2, dim=(-1,)).mean()

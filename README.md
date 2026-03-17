@@ -86,9 +86,10 @@ If you rely on an existing Mamba / Mamba-SSM implementation, please make sure to
 We provide a configuration for end-to-end distillation from a Mamba teacher to a SpikingMamba student, using a combination of hidden-state matching and KL loss.
 
 ```bash
-ACCELERATE_LOG_LEVEL=info accelerate launch --config_file deepspeed_zero3.yaml \
-  train_smamba/train_smamba_distill.py \
-  train_smamba/llama3_0.train_smamba_distill.yaml   # You can inspect and modify this config file first
+ACCELERATE_LOG_LEVEL=info \
+  accelerate launch --config_file deepspeed_zero3.yaml \
+  train_smamba/distill_smamba.py \
+  train_smamba/distill_smamba.yaml   # You can inspect and modify this config file first
 ```
 This should roughly take 1–2 days on 8×80G A100 GPUs.
 
@@ -97,7 +98,8 @@ This should roughly take 1–2 days on 8×80G A100 GPUs.
 After distillation, you can optionally apply DPO-style RL to further align the model. The script and yaml allow you to specify the base model path inside the config (e.g., student / initial model).
 
 ```bash
-ACCELERATE_LOG_LEVEL=info accelerate launch --config_file deepspeed_zero3.yaml \
+ACCELERATE_LOG_LEVEL=info \
+  accelerate launch --config_file deepspeed_zero3.yaml \
   train_smamba/rl_smamba_dpo.py \
   train_smamba/rl_smamba_dpo.yaml   # Edit this config to set model / teacher / reward paths
 ```
@@ -112,13 +114,13 @@ The following example shows how to load a SpikingMamba model and generate text. 
 ```python
 import torch
 from transformers import AutoTokenizer
-from spikingmamba.models import SpikingMambaForCausalLM
+from smamba_mixer_seq.models.mixer_seq_simple_smamba import MambaLMHeadModel as SpikingMamba
 
 model_name = "your-org/SpikingMamba-1.3B"  # or a local path
 dtype = torch.bfloat16
 
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = SpikingMambaForCausalLM.from_pretrained(
+model = SpikingMamba.from_pretrained(
     model_name,
     torch_dtype=dtype,
 ).cuda()

@@ -39,7 +39,7 @@ from alignment import (
 from peft import PeftConfig, PeftModel
 from trl import DPOTrainer
 
-from mamba2.hybrid_wrapper import MambaTransformerHybridModelWrapper
+from .smamba_mixer_seq.modules.mixer_seq_simple_smamba import MambaLMHeadModel
 
 logger = logging.getLogger(__name__)
 
